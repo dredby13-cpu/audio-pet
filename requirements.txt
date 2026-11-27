@@ -1,9 +1,7 @@
-fastapi>=0.115,<1
-uvicorn[standard]>=0.34,<1
-python-multipart>=0.0.20,<1
 numpy>=1.26,<3
 scipy>=1.13,<2
 soundfile>=0.13,<1
+sounddevice>=0.5,<1
 torch>=2.6,<3
 transformers>=4.51,<5
 safetensors>=0.5,<1
