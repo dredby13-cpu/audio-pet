@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Audio Pet | Laboratorio de audio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Audio Pet, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M9 17V9a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0Zm4 5v3a8 8 0 0 0 16 0v-3m-8 11v-4"/></svg>
+          </span>
+          <span class="brand-name">audio<span>pet</span></span>
+        </a>
+
+        <div class="workspace-label">ESPACIO DE TRABAJO</div>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a class="nav-link active" href="#laboratorio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-5 3 3 5-7"/></svg>
+            <span>Laboratorio</span>
+          </a>
+          <a class="nav-link" href="#analisis">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m4 12V9m4 9V4m4 14v-7m4 7V8"/></svg>
+            <span>Análisis de señal</span>
+          </a>
+          <a class="nav-link" href="#filtros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4M8 4v6m8-1v6m-5 0v5"/></svg>
+            <span>Filtros DSP</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Tu laboratorio de sonido</strong>
+          <p>Explora señales, prueba filtros y descubre qué hay detrás de cada sonido.</p>
+        </div>
+        <div class="sidebar-footer"><span class="online-dot"></span> Procesamiento en este dispositivo</div>
+      </aside>
+
+      <main class="main-content" id="laboratorio">
+        <header class="topbar">
+          <div class="breadcrumb">Audio Pet <span>/</span> <strong>Laboratorio</strong></div>
+          <div class="topbar-right">
+            <span class="local-badge"><span></span> LOCAL</span>
+            <div class="avatar" aria-label="Audio Pet">AP</div>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LABORATORIO DE AUDIO</div>
+            <h1>Hola, explorador <span class="wave-emoji" aria-hidden="true">〰</span></h1>
+            <p class="page-subtitle">Un espacio para escuchar, visualizar y experimentar con señales de audio.</p>
+          </div>
+          <div class="pet-card" aria-label="Mascota Audio Pet">
+            <div class="pet-sparkle sparkle-one">✦</div>
+            <div class="pet-sparkle sparkle-two">✧</div>
+            <svg class="pet-illustration" viewBox="0 0 110 110" role="img" aria-label="Un gato blanco con audífonos">
+              <path class="cat-tail" d="M80 79c15 7 22-4 18-16"/>
+              <path class="cat-body" d="M22 78c0-22 12-36 32-36s34 15 34 37v11H22V78Z"/>
+              <path class="cat-ear" d="m31 53 2-23 20 17m7 0 20-17 2 24"/>
+              <path class="cat-face" d="M32 54c0-16 9-25 23-25s23 9 23 25v10c0 12-10 21-23 21S32 76 32 64V54Z"/>
+              <path class="cat-headphones" d="M27 58V48a28 28 0 0 1 56 0v10m-56-2h8v16h-5a5 5 0 0 1-5-5v-6a5 5 0 0 1 2-5Zm56 0h-8v16h5a5 5 0 0 0 5-5v-6a5 5 0 0 0-2-5Z"/>
+              <path class="cat-eye" d="M45 59v2m20-2v2"/>
+              <path class="cat-nose" d="m53 66 2 2 2-2m-2 2v3m0 0-4 2m4-2 4 2"/>
+              <path class="cat-collar" d="M36 82c10 6 28 6 39 0"/>
+              <circle class="cat-bell" cx="55" cy="88" r="4"/>
+            </svg>
+            <div class="pet-caption"><span class="pet-status-dot"></span><span id="pet-status">Listo para escuchar</span></div>
+          </div>
+        </section>
+
+        <section class="acquisition-card card">
+          <div class="acquisition-copy">
+            <div class="section-kicker">01 <span>ADQUISICIÓN</span></div>
+            <h2>¿Qué vamos a escuchar?</h2>
+            <p>Graba un sonido o carga un audio. Al terminar, espera el resultado de la clasificación.</p>
+            <div class="source-actions">
+              <button class="button button-primary" id="mic-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg>
+                <span>Grabar audio</span>
+              </button>
+              <label class="button button-secondary" for="file-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                Cargar audio
+              </label>
+              <input id="file-input" class="visually-hidden" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a">
+            </div>
+            <div class="input-hint"><span class="hint-dot"></span><span id="source-name">Audio temporal: no se conserva después del análisis</span></div>
+            <audio id="audio-player" class="audio-player" controls hidden></audio>
+          </div>
+          <div class="acquisition-state">
+            <div class="mic-orbit"><div class="mic-core"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3m-4 0h8"/></svg></div></div>
+            <span class="status-label"><span class="status-indicator" id="status-indicator"></span><span id="source-state">Sin entrada de audio</span></span>
+          </div>
+        </section>
+
+        <section class="section-block" id="analisis">
+          <div class="section-title-row">
+            <div>
+              <div class="section-kicker">02 <span>VISUALIZACIÓN</span></div>
+              <h2>Visualiza tu señal</h2>
+            </div>
+            <div class="live-pill"><span class="live-dot"></span><span id="live-label">ESPERANDO SEÑAL</span></div>
+          </div>
+
+          <div class="visual-grid">
+            <article class="card chart-card waveform-card">
+              <div class="chart-heading">
+                <div><h3>Forma de onda</h3><span class="chart-caption">Amplitud en el tiempo</span></div>
+                <span class="chart-tag"><i class="legend-dot blue-dot"></i> Entrada</span>
+              </div>
+              <div class="canvas-wrap"><canvas id="waveform-canvas" aria-label="Forma de onda de entrada"></canvas><div class="empty-chart" id="waveform-empty">La señal aparecerá aquí<br><span>Graba o carga un audio</span></div></div>
+              <div class="axis-labels"><span>−1</span><span>Tiempo →</span><span>+1</span></div>
+            </article>
+            <article class="card chart-card spectrum-card">
+              <div class="chart-heading">
+                <div><h3>Espectro de frecuencias</h3><span class="chart-caption">Magnitud FFT</span></div>
+                <span class="chart-tag"><i class="legend-dot violet-dot"></i> Salida</span>
+              </div>
+              <div class="canvas-wrap"><canvas id="spectrum-canvas" aria-label="Espectro de frecuencias"></canvas><div class="empty-chart" id="spectrum-empty">Sin datos de frecuencia<br><span>Reproduce el audio cargado</span></div></div>
+              <div class="axis-labels"><span>20 Hz</span><span>Frecuencia →</span><span>20 kHz</span></div>
+            </article>
+            <article class="card chart-card spectrogram-card">
+              <div class="chart-heading">
+                <div><h3>Espectrograma</h3><span class="chart-caption">Frecuencia a lo largo del tiempo</span></div>
+                <span class="chart-tag"><i class="legend-dot pink-dot"></i> Audio</span>
+              </div>
+              <div class="canvas-wrap spectrogram-wrap"><canvas id="spectrogram-canvas" aria-label="Espectrograma"></canvas><div class="empty-chart" id="spectrogram-empty">El espectrograma se construirá aquí<br><span>Reproduce un audio para empezar</span></div></div>
+              <div class="axis-labels"><span>Graves</span><span>Tiempo →</span><span>Agudos</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block bottom-grid" id="filtros">
+          <article class="card filter-card">
+            <div class="section-title-row compact">
+              <div>
+                <div class="section-kicker">03 <span>PROCESAMIENTO</span></div>
+                <h2>Prueba un filtro</h2>
+              </div>
+              <span class="dsp-badge">DSP</span>
+            </div>
+            <div class="filter-controls">
+              <label class="field-label" for="filter-type">Tipo de filtro</label>
+              <select id="filter-type" class="select-control">
+                <option value="allpass">Sin filtro</option>
+                <option value="lowpass">Pasa bajos</option>
+                <option value="highpass">Pasa altos</option>
+                <option value="bandpass">Pasa banda</option>
+                <option value="notch">Notch</option>
+              </select>
+              <div class="slider-label"><label class="field-label" for="frequency">Frecuencia de corte</label><output id="frequency-value" for="frequency">1,000 Hz</output></div>
+              <input id="frequency" class="range-control" type="range" min="80" max="8000" value="1000" step="10">
+              <div class="range-limits"><span>80 Hz</span><span>8,000 Hz</span></div>
+              <div class="slider-label"><label class="field-label" for="quality">Resonancia (Q)</label><output id="quality-value" for="quality">0.7</output></div>
+              <input id="quality" class="range-control secondary-range" type="range" min="0.1" max="12" value="0.7" step="0.1">
+              <div class="range-limits"><span>Suave</span><span>Pronunciada</span></div>
+              <div class="filter-note"><span class="filter-note-icon">i</span><span>El filtro afecta la reproducción y las gráficas. La identificación analiza el audio original.</span></div>
+            </div>
+          </article>
+
+          <article class="card metrics-card">
+            <div class="section-title-row compact">
+              <div>
+                <div class="section-kicker">04 <span>CARACTERÍSTICAS</span></div>
+                <h2>Lecturas de señal</h2>
+              </div>
+              <span class="metrics-icon" aria-hidden="true">⌁</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-item"><span class="metric-name">RMS <span class="help-dot" title="Raíz de la media de los cuadrados">?</span></span><strong id="metric-rms">—</strong><span class="metric-unit">amplitud</span></div>
+              <div class="metric-item"><span class="metric-name">Energía</span><strong id="metric-energy">—</strong><span class="metric-unit">por ventana</span></div>
+              <div class="metric-item"><span class="metric-name">Cruces por cero</span><strong id="metric-zcr">—</strong><span class="metric-unit">ZCR</span></div>
+              <div class="metric-item"><span class="metric-name">Centroide espectral</span><strong id="metric-centroid">—</strong><span class="metric-unit">Hz</span></div>
+            </div>
+            <div class="recognition-note" id="classification-result" aria-live="polite">
+              <span class="recognition-icon" aria-hidden="true">✦</span>
+              <div class="recognition-copy">
+                <strong id="classification-label">Identificación de sonidos</strong>
+                <span id="classification-detail">Reconoce aplausos, conversación, risas y música.</span>
+              </div>
+              <span class="classification-state" id="classification-state">LISTO</span>
+            </div>
+            <ul class="classification-list" id="classification-list" aria-label="Puntajes de categorías"></ul>
+          </article>
+        </section>
+        <footer class="page-footer"><span>Audio Pet <span class="footer-divider">·</span> Laboratorio de audio local</span><span>Sin historial de grabaciones ni archivos guardados</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
